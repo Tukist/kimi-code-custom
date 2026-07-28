@@ -1,126 +1,82 @@
-# Kimi Code CLI
+# Kimi Code CLI · 定制版
 
-[![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE) [![Docs](https://img.shields.io/badge/docs-online-blue)](https://moonshotai.github.io/kimi-code/en/) <br>
-[Documentation](https://moonshotai.github.io/kimi-code/en/) · [Issues](https://github.com/MoonshotAI/kimi-code/issues) · [中文](README.zh-CN.md)
+> 基于 [MoonshotAI/kimi-code](https://github.com/MoonshotAI/kimi-code) v0.29.2 的个性化定制版本。
 
-![Demo of using Kimi Code](./docs/media/intro.gif)
+## 效果预览
 
-## What is Kimi Code CLI
+![启动界面截图](screenshot.png)
 
-Kimi Code CLI is an AI coding agent that runs in your terminal — it can read and edit code, run shell commands, search files, fetch web pages, and choose the next step based on the feedback it receives. It works out of the box with Moonshot AI’s Kimi models and can also be configured to use other compatible providers.
+> Braille 点阵艺术图 + 系统信息面板，左右并排布局，橘黄色主色调。
 
-## Install
+## 快速下载使用
 
-Install with the official script. No Node.js required.
+### 方式一：直接下载二进制（推荐）
 
-- **macOS or Linux**:
+从 [Releases](../../releases) 页面下载 `kimi-custom.exe`，放到 `%USERPROFILE%\.kimi-code\bin\` 目录下，替换原有的 `kimi.exe` 即可。
 
-```sh
-curl -fsSL https://code.kimi.com/kimi-code/install.sh | bash
-```
+### 方式二：从源码构建
 
-- **Windows (PowerShell)**:
-
-```powershell
-irm https://code.kimi.com/kimi-code/install.ps1 | iex
-```
-
-> On Windows, install [Git for Windows](https://gitforwindows.org/) before first launch because Kimi Code CLI uses the bundled Git Bash as its shell environment. If Git Bash is installed in a custom location, set `KIMI_SHELL_PATH` to the absolute path of `bash.exe`.
-
-Then, run it with a new shell session:
-
-```sh
-kimi --version
-```
-
-For npm install, upgrade, uninstall, see [Getting Started](https://moonshotai.github.io/kimi-code/en/guides/getting-started).
-
-## Quick Start
-
-Open a project and start the interactive UI:
-
-```sh
-cd your-project
-kimi
-```
-
-On first launch, run `/login` inside Kimi Code CLI and choose either Kimi Code OAuth or a Moonshot AI Open Platform API key. After login, try your first task:
-
-```
-Take a look at this project and explain its main directories.
-```
-
-## Key Features
-
-- **Single-binary distribution.** Install with one command: no Node.js setup, PATH gymnastics, or global module conflicts.
-- **Blazing-fast startup.** The TUI is ready in milliseconds, so starting a session never feels heavy.
-- **Purpose-built TUI.** A carefully tuned interface, optimized end to end for long, focused agent sessions.
-- **Video input.** Drop a screen recording or demo clip into the chat and let the agent watch what is hard to describe in words — turn a reference clip into a LUT, a long video into a short, a screen recording into working code, and more.
-- **AI-native MCP configuration.** Add, edit, and authenticate Model Context Protocol servers conversationally with `/mcp-config`, without hand-editing JSON.
-- **Rich plugin ecosystem.** Install skills, MCP servers, and data sources from the marketplace or any GitHub repo, with each install's trust level surfaced up front.
-- **Subagents for focused, parallel work.** Dispatch built-in `coder`, `explore`, and `plan` subagents in isolated contexts while keeping the main conversation clean.
-- **Lifecycle hooks.** Run local commands at key points to gate risky tool calls, audit decisions, trigger desktop notifications, or connect to your own automation.
-- **Editor & IDE integration (ACP).** Drive a Kimi Code CLI session straight from Zed, JetBrains, or any [Agent Client Protocol](https://agentclientprotocol.com/) client with `kimi acp`.
-
-## Use it in your editor (ACP)
-
-Kimi Code CLI speaks the [Agent Client Protocol](https://agentclientprotocol.com/), so ACP-compatible editors and IDEs (Zed, JetBrains, …) can drive a session over stdio. Log in once, then point your editor at the `kimi acp` subcommand — no extra login needed.
-
-For Zed, add this to `~/.config/zed/settings.json`:
-
-```json
-{
-  "agent_servers": {
-    "Kimi Code CLI": {
-      "type": "custom",
-      "command": "kimi",
-      "args": ["acp"],
-      "env": {}
-    }
-  }
-}
-```
-
-Then open a new conversation in Zed's Agent panel. See [Using in IDEs](https://moonshotai.github.io/kimi-code/en/guides/ides) for JetBrains setup and troubleshooting, and the [`kimi acp` reference](https://moonshotai.github.io/kimi-code/en/reference/kimi-acp) for the full capability matrix.
-
-## Docs
-
-- [Getting Started](https://moonshotai.github.io/kimi-code/en/guides/getting-started)
-- [Interaction and approvals](https://moonshotai.github.io/kimi-code/en/guides/interaction)
-- [Sessions](https://moonshotai.github.io/kimi-code/en/guides/sessions)
-- [Using in IDEs (ACP)](https://moonshotai.github.io/kimi-code/en/guides/ides)
-- [Configuration](https://moonshotai.github.io/kimi-code/en/configuration/config-files)
-- [Command reference](https://moonshotai.github.io/kimi-code/en/reference/kimi-command)
-
-## Develop
-
-Requirements: Node.js ≥ 24.15.0, pnpm 10.33.0.
-
-```sh
-git clone https://github.com/MoonshotAI/kimi-code.git
-cd kimi-code
+```bash
+# 环境要求：Node.js ≥ 24.15.0, pnpm 10.33.0
+git clone https://github.com/Tukist/kimi-code-custom.git
+cd kimi-code-custom
 pnpm install
+pnpm build
 ```
 
-```sh
-pnpm dev:cli    # run the CLI in dev mode
-pnpm test       # run tests
-pnpm typecheck  # TypeScript check
-pnpm lint       # oxlint
-pnpm build      # build all packages
+产物在 `apps/kimi-code/dist/main.mjs`，运行：
+
+```bash
+node apps/kimi-code/dist/main.mjs
 ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the full contribution guide.
+或替换系统 kimi 命令（参考下方的"替换现有 kimi"）。
 
-## Community
+### 方式三：替换现有 kimi 命令
 
-- [Issues](https://github.com/MoonshotAI/kimi-code/issues)
-- For security vulnerabilities, see [SECURITY.md](SECURITY.md).
+```bash
+# 备份原版
+mv ~/.kimi-code/bin/kimi.exe ~/.kimi-code/bin/kimi_orig.exe
 
-## Acknowledgements
+# 创建 wrapper 指向定制版
+echo '#!/usr/bin/env bash' > ~/.kimi-code/bin/kimi
+echo 'exec node "$HOME/.kimi-code/bin/custom/main.mjs" "$@"' >> ~/.kimi-code/bin/kimi
+chmod +x ~/.kimi-code/bin/kimi
+```
 
-Our TUI is built on top of [`pi-tui`](https://github.com/earendil-works/pi-mono/tree/main/packages/tui). We thank the authors of `pi-tui` for their valuable work.
+## 修改内容
 
-## License
+相比原版 Kimi Code CLI，仅修改了 2 个文件：
 
-Released under the [MIT License](LICENSE).
+### 1. 启动欢迎面板 — `apps/kimi-code/src/tui/components/chrome/welcome.ts`
+
+| 改动项 | 原版 | 定制版 |
+|--------|------|--------|
+| Logo | 2 行 ASCII（`▐█▛█▛█▌`） | 14 行 Braille 点阵艺术图 |
+| 布局 | Logo + 文字左右并排 | 艺术图 + 信息面板左右并排 |
+| 系统信息 | 仅 4 项 | 新增 Machine / CPU / Memory / Kernel / Shell / Node |
+| 标签颜色 | 统一灰色 | 每行不同主题色 |
+
+**实现思路：**
+
+- 扩展了 `WelcomeComponent.render()` 方法的右侧文字列表
+- 使用 `node:os` 模块在构造函数中一次性采集系统信息
+- 每行标签通过 `currentTheme.palette` 的不同 token 实现多彩效果
+- 保持原版窄终端回退逻辑
+
+### 2. 主题配色 — `apps/kimi-code/src/tui/theme/colors.ts`
+
+| 主题 | 原版 Primary | 定制版 Primary |
+|------|-------------|---------------|
+| Dark | `#4FA8FF`（蓝） | `#FFA726`（橘黄） |
+| Light | `#1565C0`（蓝） | `#E67E00`（橘黄） |
+
+**实现思路：**
+
+- 直接修改 `darkColors` / `lightColors` 的 `primary` 字段
+- 所有引用 `primary` token 的 UI 组件自动适配新色调
+- 不影响其他颜色 token
+
+## 许可
+
+MIT License — 基于 [MoonshotAI/kimi-code](https://github.com/MoonshotAI/kimi-code)
